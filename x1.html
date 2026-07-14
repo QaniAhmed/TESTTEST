@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الممر السريع للخدمات اللوجستية والتخليص الجمركي | CCFC</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. نظام المتغيرات الأساسي (THE DESIGN SYSTEM VARIABLES)
+           ========================================================================== */
+        :root {
+            /* نظام الألوان الفاخر - تباين عالٍ وهوية رصينة */
+            --color-brand-primary: #5E129A;       /* البنفسجي الإمبراطوري الداكن */
+            --color-brand-dark: #120320;          /* الأسود الأرجواني العميق */
+            --color-brand-light: #8E32E8;         /* البنفسجي المضيء للكنات الناعمة */
+            --color-bg-base: #ffffff;             /* الأبيض الأساسي */
+            --color-bg-alabaster: #faf9f6;        /* العاجي الدافئ للخلفيات المتبادلة */
+            --color-bg-charcoal: #0c0614;         /* الفحم الداكن للأقسام الغامرة */
+            
+            /* ألوان النصوص والحدود */
+            --color-text-main: #16111d;
+            --color-text-muted: #595260;
+            --color-text-white: #ffffff;
+            --color-border-light: rgba(94, 18, 154, 0.08);
+            --color-border-solid: #e2dfeb;
+            --color-border-dark: rgba(255, 255, 255, 0.08);
+            
+            /* الطبوغرافيا */
+            --font-body: 'Almarai', sans-serif;
+            --font-numbers: 'Montserrat', sans-serif;
+            
+            /* نظام المسافات المبني على الـ 8px Grid */
+            --space-unit: 8px;
+            --space-xs: calc(var(--space-unit) * 1);  /* 8px */
+            --space-sm: calc(var(--space-unit) * 2);  /* 16px */
+            --space-md: calc(var(--space-unit) * 3);  /* 24px */
+            --space-lg: calc(var(--space-unit) * 4);  /* 32px */
+            --space-xl: calc(var(--space-unit) * 8);  /* 64px */
+            --space-xxl: calc(var(--space-unit) * 12); /* 96px */
+            
+            /* الحواف والظلال (حواف حادة ومحترفة وليست دائرية بشكل طفولي) */
+            --radius-small: 2px;
+            --radius-medium: 6px;
+            --radius-large: 12px;
+            
+            --shadow-subtle: 0 4px 20px rgba(18, 3, 32, 0.02);
+            --shadow-refined: 0 16px 48px rgba(18, 3, 32, 0.05);
+            --shadow-focus: 0 0 0 3px rgba(94, 18, 154, 0.15);
+            
+            /* خطوط الحركة الزمنية الانتقالية */
+            --transition-standard: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ==========================================================================
+           2. التنسيق العام والتهيئة (RESET & GLOBAL STYLES)
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-base);
+            color: var(--color-text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* محاذاة التركيز للوصولية الميسرة (Accessibility Keyboard Focus) */
+        *:focus-visible {
+            outline: none;
+            box-shadow: var(--shadow-focus);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: var(--space-lg);
+            padding-left: var(--space-lg);
+        }
+
+        /* العناوين والطبقات البصرية */
+        h1, h2, h3, h4, h5 {
+            color: var(--color-brand-dark);
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        p {
+            color: var(--color-text-muted);
+            font-size: 1rem;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* ==========================================================================
+           3. شريط التنقل العلوي الاحترافي (STICKY HEADER)
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border-light);
+            transition: var(--transition-standard);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+        }
+
+        .brand-identity {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .brand-logo-main {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--color-brand-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo-sub {
+            font-family: var(--font-numbers);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--color-text-muted);
+        }
+
+        .nav-link-list {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav-link-item a {
+            text-decoration: none;
+            color: var(--color-text-main);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: var(--space-xs) 0;
+            position: relative;
+            transition: var(--transition-standard);
+        }
+
+        .nav-link-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--color-brand-primary);
+            transition: var(--transition-standard);
+        }
+
+        .nav-link-item a:hover {
+            color: var(--color-brand-primary);
+        }
+
+        .nav-link-item a:hover::after,
+        .nav-link-item.active a::after {
+            width: 100%;
+        }
+
+        /* زر الإجراء الرأسي بالتنقل */
+        .header-cta .btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.85rem;
+        }
+
+        /* تفعيل القائمة للأجهزة الذكية بدون JS */
+        .mobile-menu-trigger {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--color-brand-primary);
+        }
+
+        /* ==========================================================================
+           4. أزرار التفاعل البصرية (UI BUTTONS)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 1.1rem 2.4rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-small);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-standard);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background-color: var(--color-brand-primary);
+            color: var(--color-text-white);
+            box-shadow: 0 4px 12px rgba(94, 18, 154, 0.15);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-brand-dark);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition-standard);
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(94, 18, 154, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-brand-primary);
+            color: var(--color-brand-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-brand-primary);
+            color: var(--color-text-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(94, 18, 154, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-bg-alabaster);
+            border: 1px solid var(--color-border-solid);
+            color: var(--color-text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-bg-base);
+            border-color: var(--color-brand-primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. واجهة البداية الأنيقة (CINEMATIC HERO)
+           ========================================================================== */
+        .hero-block {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--color-brand-dark);
+            color: var(--color-text-white);
+            overflow: hidden;
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-xl);
+        }
+
+        .hero-media-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-media-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(105%);
+            transition: transform 12s ease-out;
+        }
+
+        .hero-block:hover .hero-media-img {
+            transform: scale(1.06);
+        }
+
+        .hero-dimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(18, 3, 32, 0.96) 0%, rgba(94, 18, 154, 0.75) 60%, rgba(18, 3, 32, 0.5) 100%);
+            z-index: 2;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 3;
+            max-width: 850px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--color-text-white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-title span {
+            color: #c48eff; /* طيف البنفسجي الفاتح المخصص للقراءة على الأسطح الغامقة */
+        }
+
+        .hero-paragraph {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+            max-width: 700px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .hero-actions .btn-outline {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: var(--color-text-white);
+        }
+
+        .hero-actions .btn-outline:hover {
+            background-color: var(--color-text-white);
+            color: var(--color-brand-primary);
+            border-color: var(--color-text-white);
+        }
+
+        /* ==========================================================================
+           6. الشركاء الموثوقون (TRUSTED BY PARTNERS)
+           ========================================================================== */
+        .partners-section {
+            padding-top: var(--space-lg);
+            padding-bottom: var(--space-lg);
+            background-color: var(--color-bg-base);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-lg);
+        }
+
+        .partner-label {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--color-brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .partner-logos-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+            opacity: 0.6;
+            transition: var(--transition-standard);
+        }
+
+        .partner-logos-container:hover {
+            opacity: 0.95;
+        }
+
+        .partner-logo {
+            font-family: var(--font-numbers);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        /* ==========================================================================
+           7. مقدمة الشركة غير المتماثلة (ASYMMETRIC COMPANY INTRODUCTION)
+           ========================================================================== */
+        .intro-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-base);
+        }
+
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xxl);
+            align-items: center;
+        }
+
+        .intro-visual {
+            position: relative;
+            height: 520px;
+            border-radius: var(--radius-medium);
+            overflow: hidden;
+            box-shadow: var(--shadow-refined);
+        }
+
+        .intro-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-standard);
+        }
+
+        .intro-visual:hover .intro-img {
+            transform: scale(1.04);
+        }
+
+        .visual-floating-badge {
+            position: absolute;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            background-color: var(--color-brand-primary);
+            color: var(--color-text-white);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-small);
+            box-shadow: var(--shadow-refined);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-big-text {
+            font-family: var(--font-numbers);
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .badge-small-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .intro-content {
+            padding-left: var(--space-md);
+        }
+
+        .section-lead-tag {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--color-brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--space-xs);
+            display: block;
+        }
+
+        .intro-main-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: var(--space-md);
+        }
+
+        .intro-body-text {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            line-height: 1.9;
+            margin-bottom: var(--space-lg);
+        }
+
+        /* ==========================================================================
+           8. بطاقات الخدمات الفاخرة المتباينة (PREMIUM SERVICES SECTON)
+           ========================================================================== */
+        .services-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-alabaster);
+        }
+
+        .centered-section-header {
+            text-align: center;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: var(--space-xxl);
+        }
+
+        .section-headline {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-top: var(--space-xs);
+            margin-bottom: var(--space-sm);
+        }
+
+        .services-grid-asymmetric {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        /* تصميم الكارت الاحترافي بدون زوايا تكرار الذكاء الاصطناعي الشائعة */
+        .service-card {
+            background-color: var(--color-bg-base);
+            border: 1px solid var(--color-border-solid);
+            border-radius: var(--radius-small);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-standard);
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-brand-primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition-standard);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-refined);
+            border-color: transparent;
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-icon-box {
+            width: 54px;
+            height: 54px;
+            background-color: rgba(94, 18, 154, 0.04);
+            color: var(--color-brand-primary);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: var(--space-md);
+            transition: var(--transition-standard);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--color-brand-primary);
+            color: var(--color-text-white);
+        }
+
+        .service-card-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            color: var(--color-brand-dark);
+        }
+
+        .service-card-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            flex-grow: 1;
+            margin-bottom: var(--space-md);
+        }
+
+        .service-action-link {
+            text-decoration: none;
+            color: var(--color-brand-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: var(--transition-standard);
+        }
+
+        .service-card:hover .service-action-link {
+            color: var(--color-brand-light);
+        }
+
+        /* ==========================================================================
+           9. لماذا نحن والتميز المهني (WHY CHOOSE US & CERTIFICATIONS)
+           ========================================================================== */
+        .why-choose-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-base);
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: 0.98fr 1.02fr;
+            gap: var(--space-xxl);
+            align-items: center;
+        }
+
+        .why-choose-content {
+            padding-right: var(--space-xs);
+        }
+
+        .feature-bullets-list {
+            margin-top: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .bullet-item {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: flex-start;
+        }
+
+        .bullet-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: rgba(94, 18, 154, 0.08);
+            color: var(--color-brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .bullet-text-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bullet-heading {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: 2px;
+        }
+
+        .bullet-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+        }
+
+        /* لوحة الجوائز والشهادات المهنية الفاخرة */
+        .credentials-card-panel {
+            background-color: var(--color-bg-alabaster);
+            border: 1px solid var(--color-border-solid);
+            padding: var(--space-lg);
+            border-radius: var(--radius-medium);
+        }
+
+        .panel-title-label {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: var(--space-md);
+            border-bottom: 1px solid var(--color-border-solid);
+            padding-bottom: var(--space-sm);
+        }
+
+        .credentials-list-rows {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .credential-row-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--color-bg-base);
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid rgba(18, 3, 32, 0.04);
+            transition: var(--transition-standard);
+        }
+
+        .credential-row-item:hover {
+            border-color: var(--color-brand-primary);
+            transform: translateX(-4px);
+        }
+
+        .credential-meta-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+
+        .credential-authority-label {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           10. مسار العملية اللوجستية الاحترافي (LOGISTICS PROCESS TIMELINE)
+           ========================================================================== */
+        .process-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-alabaster);
+        }
+
+        .process-flow-line-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            position: relative;
+            margin-top: var(--space-xl);
+        }
+
+        .flow-step-card {
+            background-color: var(--color-bg-base);
+            border: 1px solid var(--color-border-solid);
+            padding: var(--space-lg) var(--space-md);
+            border-radius: var(--radius-small);
+            position: relative;
+            transition: var(--transition-standard);
+        }
+
+        .flow-step-card:hover {
+            border-color: var(--color-brand-primary);
+            transform: translateY(-4px);
+        }
+
+        .flow-step-number {
+            font-family: var(--font-numbers);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: rgba(94, 18, 154, 0.12);
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+        }
+
+        .flow-step-card:hover .flow-step-number {
+            color: var(--color-brand-primary);
+        }
+
+        .flow-step-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .flow-step-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           11. قطاعات نخدمها (INDUSTRIES WE SERVE)
+           ========================================================================== */
+        .industries-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-base);
+        }
+
+        .industries-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+        }
+
+        .industry-gallery-item {
+            position: relative;
+            height: 280px;
+            border-radius: var(--radius-medium);
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-md);
+        }
+
+        .industry-item-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: var(--transition-standard);
+        }
+
+        .industry-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(360deg, rgba(18, 3, 32, 0.95) 0%, rgba(94, 18, 154, 0.4) 70%, rgba(18, 3, 32, 0.1) 100%);
+            z-index: 2;
+        }
+
+        .industry-item-info {
+            position: relative;
+            z-index: 3;
+        }
+
+        .industry-item-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--color-text-white);
+        }
+
+        .industry-gallery-item:hover .industry-item-img {
+            transform: scale(1.08);
+        }
+
+        /* ==========================================================================
+           12. الإحصائيات الراقية المهيأة للتحريك (PRE-ANIMATED STATISTICS)
+           ========================================================================== */
+        .stats-block-dark {
+            background-color: var(--color-bg-charcoal);
+            color: var(--color-text-white);
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            position: relative;
+        }
+
+        .stats-layout-columns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            text-align: center;
+        }
+
+        .corporate-stat-card {
+            border-left: 1px solid var(--color-border-dark);
+            padding: var(--space-sm) var(--space-md);
+        }
+
+        .corporate-stat-card:last-child {
+            border-left: none;
+        }
+
+        .stat-prime-number {
+            font-family: var(--font-numbers);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #c48eff; /* المحافظة على التباين الاحترافي بالأسطح الداكنة */
+            line-height: 1.1;
+            margin-bottom: var(--space-xs);
+            display: inline-block;
+        }
+
+        .stat-sub-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           13. الحالات المتميزة والنجاحات (CASE STUDIES & FEATURED PROJECTS)
+           ========================================================================== */
+        .cases-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-base);
+        }
+
+        .cases-split-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xxl);
+            align-items: center;
+            border-bottom: 1px solid var(--color-border-solid);
+            padding-bottom: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .cases-split-container:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .case-details-block {
+            padding-right: var(--space-xs);
+        }
+
+        .case-tag-indicator {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 800;
+            background-color: rgba(94, 18, 154, 0.08);
+            color: var(--color-brand-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: var(--space-sm);
+        }
+
+        .case-main-heading {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: var(--space-sm);
+        }
+
+        .case-description-paragraph {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+        }
+
+        .case-stats-row {
+            display: flex;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+        }
+
+        .case-metric-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-metric-value {
+            font-family: var(--font-numbers);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--color-brand-primary);
+        }
+
+        .case-metric-lbl {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           14. آراء العملاء وتجربة الشركاء (TESTIMONIALS SECTION)
+           ========================================================================== */
+        .testimonials-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-alabaster);
+        }
+
+        .testimonial-feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .feedback-card {
+            background-color: var(--color-bg-base);
+            border: 1px solid var(--color-border-solid);
+            border-radius: var(--radius-small);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-standard);
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-refined);
+        }
+
+        .quote-icon-element {
+            font-size: 1.8rem;
+            color: rgba(94, 18, 154, 0.12);
+            margin-bottom: var(--space-sm);
+        }
+
+        .feedback-speech-text {
+            font-size: 0.95rem;
+            color: var(--color-text-main);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: var(--space-lg);
+        }
+
+        .client-profile-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            border-top: 1px solid var(--color-border-light);
+            padding-top: var(--space-sm);
+        }
+
+        .avatar-initial-placeholder {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--color-brand-primary);
+            color: var(--color-text-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .client-personal-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .client-real-name {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+        }
+
+        .client-corporate-title {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           15. الأسئلة الشائعة والاستجابة الوصولية (FAQ SECTION)
+           ========================================================================== */
+        .faq-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-base);
+        }
+
+        .faq-structured-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .faq-accordion-item {
+            border: 1px solid var(--color-border-solid);
+            border-radius: var(--radius-small);
+            overflow: hidden;
+            background-color: var(--color-bg-base);
+            transition: var(--transition-standard);
+        }
+
+        .faq-accordion-item:hover {
+            border-color: var(--color-brand-primary);
+        }
+
+        /* استخدام عناصر التفاصيل والتلخيص لتجنب استخدام JS */
+        .faq-summary-heading {
+            padding: var(--space-md) var(--space-lg);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-brand-dark);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-summary-heading::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary-heading::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: var(--color-brand-primary);
+            transition: var(--transition-standard);
+        }
+
+        details[open] .faq-summary-heading::after {
+            transform: rotate(180deg);
+        }
+
+        details[open] .faq-summary-heading {
+            border-bottom: 1px solid var(--color-border-light);
+            color: var(--color-brand-primary);
+        }
+
+        .faq-hidden-answer {
+            padding: var(--space-md) var(--space-lg);
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            background-color: var(--color-bg-alabaster);
+        }
+
+        /* ==========================================================================
+           16. استمارات حجز الخدمات والاتصال الميسر (ACCESSIBLE CONTACT FORM & CTA)
+           ========================================================================== */
+        .contact-form-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            background-color: var(--color-bg-alabaster);
+        }
+
+        .contact-layout-split {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: var(--space-xxl);
+            align-items: start;
+        }
+
+        .contact-details-panel {
+            padding-right: var(--space-xs);
+        }
+
+        .direct-channels-list {
+            margin-top: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .channel-info-card {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .channel-icon-container {
+            width: 44px;
+            height: 44px;
+            background-color: var(--color-bg-base);
+            border: 1px solid var(--color-border-solid);
+            color: var(--color-brand-primary);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .channel-meta-texts {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .channel-lbl {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        .channel-value-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-brand-dark);
+        }
+
+        /* استمارة الإدخال الاحترافية */
+        .form-panel-wrapper {
+            background-color: var(--color-bg-base);
+            border: 1px solid var(--color-border-solid);
+            border-radius: var(--radius-medium);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .form-row-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .input-group-element {
+            margin-bottom: var(--space-md);
+        }
+
+        .input-group-element label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--color-brand-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .field-input-control {
+            width: 100%;
+            padding: 0.9rem var(--space-sm);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            border: 1px solid rgba(18, 3, 32, 0.15);
+            border-radius: var(--radius-small);
+            background-color: var(--color-bg-alabaster);
+            color: var(--color-text-main);
+            transition: var(--transition-standard);
+        }
+
+        .field-input-control:focus {
+            outline: none;
+            background-color: var(--color-bg-base);
+            border-color: var(--color-brand-primary);
+            box-shadow: var(--shadow-focus);
+        }
+
+        .field-input-control::placeholder {
+            color: #9993a3;
+        }
+
+        .form-submit-btn-container {
+            margin-top: var(--space-sm);
+        }
+
+        .form-submit-btn-container .btn {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           17. لافتة اتخاذ القرار السريع (CTA BANNER)
+           ========================================================================== */
+        .banner-cta-base {
+            background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand-primary) 100%);
+            color: var(--color-text-white);
+            text-align: center;
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-xl);
+        }
+
+        .banner-cta-base h2 {
+            color: var(--color-text-white);
+            font-size: 2.3rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .banner-cta-base p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .cta-action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .cta-action-buttons .btn-secondary:hover {
+            background-color: var(--color-text-white);
+            border-color: var(--color-text-white);
+        }
+
+        /* ==========================================================================
+           18. التذييل المؤسسي الأنيق (CORPORATE FOOTER)
+           ========================================================================== */
+        .site-footer {
+            background-color: #08020e;
+            color: #a4a1aa;
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-primary-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-xxl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-about-pane .brand-identity {
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-about-pane .brand-logo-main {
+            color: var(--color-text-white);
+        }
+
+        .footer-about-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        .footer-links-title-header {
+            color: var(--color-text-white);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-nav-links-grid {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+        }
+
+        .footer-anchor-link {
+            text-decoration: none;
+            color: #a4a1aa;
+            font-size: 0.95rem;
+            transition: var(--transition-standard);
+            display: inline-block;
+        }
+
+        .footer-anchor-link:hover {
+            color: var(--color-brand-light);
+            transform: translateX(-5px);
+        }
+
+        .footer-meta-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: var(--space-lg);
+            font-size: 0.85rem;
+        }
+
+        .footer-social-wrapper {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .social-link-item {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--color-text-white);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition-standard);
+        }
+
+        .social-link-item:hover {
+            background-color: var(--color-brand-primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           19. مواءمة التصميم للأجهزة الذكية (RESPONSIVE LAYOUT MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            :root {
+                --space-xxl: 64px;
+                --space-xl: 48px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .asymmetric-grid, 
+            .why-choose-grid, 
+            .contact-layout-split, 
+            .footer-primary-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+            }
+
+            .services-grid-asymmetric,
+            .industries-gallery-grid,
+            .stats-layout-columns,
+            .testimonial-feedback-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .intro-visual {
+                height: 400px;
+            }
+
+            .cases-split-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu-panel {
+                position: absolute;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-bg-base);
+                border-bottom: 1px solid var(--color-border-solid);
+                flex-direction: column;
+                gap: 0;
+                padding: var(--space-sm) 0;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: var(--transition-standard);
+            }
+
+            .nav-link-item a {
+                display: block;
+                padding: var(--space-sm) var(--space-lg);
+            }
+
+            .nav-link-item a::after {
+                display: none;
+            }
+
+            /* تفعيل القائمة العائمة بدون JS */
+            .mobile-menu-trigger:checked ~ .nav-menu-panel {
+                max-height: 400px;
+                opacity: 1;
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-paragraph {
+                font-size: 1.05rem;
+            }
+
+            .services-grid-asymmetric,
+            .industries-gallery-grid,
+            .stats-layout-columns,
+            .testimonial-feedback-grid,
+            .process-flow-line-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-meta-bottom-bar {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#hero" class="brand-identity" aria-label="العودة للرئيسية">
+                <span class="brand-logo-main">الممر السريع</span>
+                <span class="brand-logo-sub">FAST CORRIDOR</span>
+            </a>
+            
+            <input type="checkbox" id="mobile-menu-checkbox" class="mobile-menu-trigger">
+            <label for="mobile-menu-checkbox" class="mobile-menu-btn" aria-label="افتح القائمة">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <nav class="nav-menu-panel">
+                <ul class="nav-link-list">
+                    <li class="nav-link-item active"><a href="#hero">الرئيسية</a></li>
+                    <li class="nav-link-item"><a href="#about">من نحن</a></li>
+                    <li class="nav-link-item"><a href="#services">الخدمات</a></li>
+                    <li class="nav-link-item"><a href="#cases">النجاحات</a></li>
+                    <li class="nav-link-item"><a href="#faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="#contact" class="btn btn-outline">طلب استشارة جمركية</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-block">
+        <div class="hero-media-wrapper">
+            <div class="hero-dimmer"></div>
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1600" alt="ميناء الشحن اللوجستي العالمي" class="hero-media-img">
+        </div>
+        <div class="container hero-inner">
+            <div class="hero-badge">تسهيل حركة التجارة عبر المعابر الدولية</div>
+            <h1 class="hero-title">الريادة المهنية في التخليص الجمركي و<span>الممر السريع</span></h1>
+            <p class="hero-paragraph">نقدم لشركائنا منظومة متكاملة من الخدمات الجمركية والنقل والحلول اللوجستية، المستندة على الموثوقية العالية والالتزام المطلق بالسرعة والدقة المتناهية.</p>
+            <div class="hero-actions">
+                <a href="#services" class="btn btn-primary">استكشف حلولنا جغرافياً <i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#contact" class="btn btn-outline">تواصل مع مستشار</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners-section">
+        <div class="container partners-grid">
+            <span class="partner-label">شركاء مسيرتنا اللوجستية</span>
+            <div class="partner-logos-container">
+                <span class="partner-logo"><i class="fa-solid fa-anchor"></i> ARABIAN_CARGO</span>
+                <span class="partner-logo"><i class="fa-solid fa-plane-up"></i> GULF_AIRWAYS</span>
+                <span class="partner-logo"><i class="fa-solid fa-truck-ramp-box"></i> SAUDI_PORT</span>
+                <span class="partner-logo"><i class="fa-solid fa-warehouse"></i> RIYADH_LOGISTICS</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="intro-section">
+        <div class="container asymmetric-grid">
+            <div class="intro-visual">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200" alt="إدارة المعابر اللوجستية" class="intro-img">
+                <div class="visual-floating-badge">
+                    <span class="badge-big-text">15+</span>
+                    <span class="badge-small-text">عاماً من الموثوقية والأمان</span>
+                </div>
+            </div>
+            
+            <div class="intro-content">
+                <span class="section-lead-tag">الوجهة اللوجستية الأولى</span>
+                <h2 class="intro-main-title">حلول مبتكرة لتيسير التدفقات التجارية العالمية</h2>
+                <p class="intro-body-text">تأسست شركة <strong>الممر السريع (CCFC)</strong> لتكون الشريك الاستراتيجي المحرك للتبادل التجاري، مستندين إلى خبرات متراكمة في مجالات النقل، التخليص الجمركي، وحلول سلاسل الإمداد المتكاملة.</p>
+                <p class="intro-body-text">نعمل بشغف لربط الأسواق المحلية بالعالمية بأسرع الطرق وأكثرها أماناً، متبنين أحدث التقنيات الرقمية والمنهجيات الذكية لتقليص زمن الانتظار وضمان انسيابية السلع دون عقبات.</p>
+                <a href="#contact" class="btn btn-secondary">اقرأ عن حوكمة الشركة</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">خدمات شاملة وحلول متخصصة</span>
+                <h2 class="section-headline">الكفاءة في التخطيط والسرعة في التنفيذ</h2>
+                <p class="section-subtitle">نصمم خدماتنا لتلبي تطلعات ومتطلبات مختلف الأنشطة التجارية لضمان انسيابية سلاسل الإمداد.</p>
+            </div>
+
+            <div class="services-grid-asymmetric">
+                <div class="service-card">
+                    <div class="service-icon-box"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3 class="service-card-title">تخليص جمركي متكامل</h3>
+                    <p class="service-card-desc">إنهاء المعاملات والإفراج الجمركي بدقة تامة وبأقصى سرعة ممكنة عبر كافة المنافذ والمطارات البرية والبحرية.</p>
+                    <a href="#contact" class="service-action-link">استكشف المتطلبات القانونية <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3 class="service-card-title">إدارة النقل والتوزيع اللوجستي</h3>
+                    <p class="service-card-desc">أسطول متطور مجهز بالكامل لنقل وتوزيع بضائعكم بأمان تام، مع توفير تتبع فوري للحالة على مدار الساعة.</p>
+                    <a href="#contact" class="service-action-link">عرض خريطة التوزيع الجغرافي <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="service-card-title">الاستشارات الجمركية المتخصصة</h3>
+                    <p class="service-card-desc">فريق قانوني محترف لمراجعة وتدقيق المستندات ودراسة الرسوم مسبقاً لتفادي أي تكاليف إضافية غير مخطط لها.</p>
+                    <a href="#contact" class="service-action-link">احجز استشارة جمركية سريعة <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-section">
+        <div class="container why-choose-grid">
+            <div class="why-choose-content">
+                <span class="section-lead-tag">معايير التميز اللوجستي</span>
+                <h2 class="intro-main-title">نحمي مصالح أعمالكم عبر الالتزام الشامل والتطور التقني</h2>
+                <p class="intro-body-text">نحن ندرك أن الوقت والامتثال للقوانين هما أساس النجاح والاستمرارية في عالم التجارة والخدمات اللوجستية المعاصرة.</p>
+                
+                <div class="feature-bullets-list">
+                    <div class="bullet-item">
+                        <div class="bullet-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="bullet-text-wrapper">
+                            <h4 class="bullet-heading">سرعة الاستجابة اللحظية</h4>
+                            <p class="bullet-desc">خدمات دعم ومتابعة مخصصة طوال الأسبوع للتعامل الفوري مع أي تحديات جمركية طارئة.</p>
+                        </div>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <div class="bullet-text-wrapper">
+                            <h4 class="bullet-heading">التحول الرقمي الشامل</h4>
+                            <p class="bullet-desc">منظومة رقمية تتيح لعملائنا متابعة بيانات شحناتهم والرسوم المدفوعة بكل شفافية ووضوح.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="credentials-card-panel">
+                <h3 class="panel-title-label">التصاريح والاعتمادات الرسمية</h3>
+                <div class="credentials-list-rows">
+                    <div class="credential-row-item">
+                        <span class="credential-meta-title">تصريح تخليص جمركي معتمد</span>
+                        <span class="credential-authority-label">الجمارك السعودية</span>
+                    </div>
+                    <div class="credential-row-item">
+                        <span class="credential-meta-title">شهادة الاعتماد الدولية للجودة ISO 9001</span>
+                        <span class="credential-authority-label">مجلس الاعتماد العالمي</span>
+                    </div>
+                    <div class="credential-row-item">
+                        <span class="credential-meta-title">ترخيص النقل البري الدولي للسلع والخدمات</span>
+                        <span class="credential-authority-label">وزارة النقل والخدمات اللوجستية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">مسار عمل آمن ومدروس</span>
+                <h2 class="section-headline">خطوات واضحة تضمن سلاسة الوصول والتنفيذ</h2>
+                <p class="section-subtitle">من الفكرة والطلب إلى التخزين الآمن والتوصيل إلى واجهتكم المحددة.</p>
+            </div>
+
+            <div class="process-flow-line-grid">
+                <div class="flow-step-card">
+                    <div class="flow-step-number">01</div>
+                    <h3 class="flow-step-title">دراسة المستندات</h3>
+                    <p class="flow-step-desc">مراجعة وتدقيق المستندات الجمركية والفواتير لمطابقتها للأنظمة واللوائح قبل انطلاق الشحنة.</p>
+                </div>
+                <div class="flow-step-card">
+                    <div class="flow-step-number">02</div>
+                    <h3 class="flow-step-title">تقديم البيان</h3>
+                    <p class="flow-step-desc">إنشاء البيانات الجمركية وتجهيز المعاملات الرقمية اللازمة بشكل استباقي وفوري.</p>
+                </div>
+                <div class="flow-step-card">
+                    <div class="flow-step-number">03</div>
+                    <h3 class="flow-step-title">المعاينة والتفتيش</h3>
+                    <p class="flow-step-desc">متابعة دقيقة لعمليات الفحص الفني لضمان مطابقة الشحنة وتقليل هدر زمن الانتظار المعبر.</p>
+                </div>
+                <div class="flow-step-card">
+                    <div class="flow-step-number">04</div>
+                    <h3 class="flow-step-title">النقل النهائي</h3>
+                    <p class="flow-step-desc">تحميل وتأمين السلع في شاحناتنا لنقلها بأمان وسرعة للمستودعات أو لمقر العميل مباشرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="industries-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">تغطية صناعية شاملة</span>
+                <h2 class="section-headline">شريك فني لمختلف التخصصات والقطاعات</h2>
+                <p class="section-subtitle">نمتلك البنية الأساسية اللازمة للتعامل مع متطلبات النقل والشحن لمختلف المنتجات الحساسة والضخمة.</p>
+            </div>
+
+            <div class="industries-gallery-grid">
+                <div class="industry-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=600" alt="صناعة التكنولوجيا" class="industry-item-img">
+                    <div class="industry-item-overlay"></div>
+                    <div class="industry-item-info">
+                        <h3 class="industry-item-title">السيارات والآليات</h3>
+                    </div>
+                </div>
+                <div class="industry-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=600" alt="صناعة التكنولوجيا والالكترونيات" class="industry-item-img">
+                    <div class="industry-item-overlay"></div>
+                    <div class="industry-item-info">
+                        <h3 class="industry-item-title">الأجهزة الطبية والأدوية</h3>
+                    </div>
+                </div>
+                <div class="industry-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=600" alt="المواد الغذائية" class="industry-item-img">
+                    <div class="industry-item-overlay"></div>
+                    <div class="industry-item-info">
+                        <h3 class="industry-item-title">الأغذية والسلع الاستهلاكية</h3>
+                    </div>
+                </div>
+                <div class="industry-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=600" alt="التكنولوجيا والالكترونيات" class="industry-item-img">
+                    <div class="industry-item-overlay"></div>
+                    <div class="industry-item-info">
+                        <h3 class="industry-item-title">الإلكترونيات والتقنية</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-block-dark">
+        <div class="container stats-layout-columns">
+            <div class="corporate-stat-card">
+                <span class="stat-prime-number" aria-label="مئتين وخمسين شحنة منجزة">250+</span>
+                <div class="stat-sub-label">Completed Logistics Projects</div>
+            </div>
+            <div class="corporate-stat-card">
+                <span class="stat-prime-number" aria-label="ثمانية وتسعين في المئة رضا العملاء">98%</span>
+                <div class="stat-sub-label">Client Satisfaction Rating</div>
+            </div>
+            <div class="corporate-stat-card">
+                <span class="stat-prime-number" aria-label="خمسة عشر عاما خبرة جمركية">15+</span>
+                <div class="stat-sub-label">Years of Customs Experience</div>
+            </div>
+            <div class="corporate-stat-card">
+                <span class="stat-prime-number" aria-label="خدمة على مدار الساعة طوال الأسبوع">24/7</span>
+                <div class="stat-sub-label">Continuous Technical Support</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="cases-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">مسيرة الإنجاز والعطاء</span>
+                <h2 class="section-headline">نجاحات نعتز بها لشركاء كبار</h2>
+                <p class="section-subtitle">إليك لمحة بصرية وفنية عن مشاريع لوجستية وإجراءات استثنائية قمنا بها بنجاح.</p>
+            </div>
+
+            <div class="cases-split-container">
+                <div class="intro-visual">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1200" alt="تسهيل شحنات المعدات الثقيلة" class="intro-img">
+                </div>
+                <div class="case-details-block">
+                    <span class="case-tag-indicator">قطاع البنية التحتية والمقاولات</span>
+                    <h3 class="case-main-heading">تسهيل وتخليص شحنات معدات عملاقة لمشاريع الطاقة</h3>
+                    <p class="case-description-paragraph">قمنا بدراسة الأبعاد القانونية وتجهيز المعاملات والبيان مسبقاً قبل وصول المعدات بأسبوع، مما قلص زمن الانتظار الجمركي إلى أقل من 24 ساعة فقط بدلاً من متوسط 7 أيام.</p>
+                    
+                    <div class="case-stats-row">
+                        <div class="case-metric-box">
+                            <span class="case-metric-value">24h</span>
+                            <span class="case-metric-lbl">معدل التخليص النهائي</span>
+                        </div>
+                        <div class="case-metric-box">
+                            <span class="case-metric-value">0%</span>
+                            <span class="case-metric-lbl">غرامات وتكاليف إضافية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">الموثوقية والتقييم</span>
+                <h2 class="section-headline">شركاء النجاح يصفون جودة الأداء</h2>
+                <p class="section-subtitle">نهدف دائماً إلى تقديم خدمات تفوق المعايير المطلوبة لضمان نمو ورضا كافة شركائنا.</p>
+            </div>
+
+            <div class="testimonial-feedback-grid">
+                <div class="feedback-card">
+                    <i class="fa-solid fa-quote-right quote-icon-element"></i>
+                    <p class="feedback-speech-text">"سرعة الاستجابة والدقة العالية في إنهاء المعاملات الجمركية جعلت من الممر السريع شريكاً حقيقياً في نمو وتسهيل أعمالنا التجارية داخل موانئ المملكة."</p>
+                    <div class="client-profile-card">
+                        <div class="avatar-initial-placeholder">م</div>
+                        <div class="client-personal-info">
+                            <span class="client-real-name">المهندس محمد الحربي</span>
+                            <span class="client-corporate-title">مدير سلاسل الإمداد - الشركة الأساسية للصناعة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feedback-card">
+                    <i class="fa-solid fa-quote-right quote-icon-element"></i>
+                    <p class="feedback-speech-text">"خدمة تتبع الشحنات والدعم الفني المتواصل على مدار الساعة يمنحنا راحة البال التامة فيما يخص جودة وتأمين كافة وارداتنا وصادراتنا التجارية."</p>
+                    <div class="client-profile-card">
+                        <div class="avatar-initial-placeholder">خ</div>
+                        <div class="client-personal-info">
+                            <span class="client-real-name">خالد الحربي</span>
+                            <span class="client-corporate-title">رئيس العمليات اللوجستية - الفهد للمقاولات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feedback-card">
+                    <i class="fa-solid fa-quote-right quote-icon-element"></i>
+                    <p class="feedback-speech-text">"تجاوزوا توقعاتنا بالكامل في إنهاء بعض البيانات الجمركية المعقدة، والالتزام التام بكافة القوانين ومراجعة الرسوم بكل دقة وشفافية."</p>
+                    <div class="client-profile-card">
+                        <div class="avatar-initial-placeholder">س</div>
+                        <div class="client-personal-info">
+                            <span class="client-real-name">سارة القحطاني</span>
+                            <span class="client-corporate-title">المديرة التنفيذية للاستيراد - المتحدة للأغذية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="centered-section-header">
+                <span class="section-lead-tag">استفسارات قانونية ولوجستية</span>
+                <h2 class="section-headline">إجابات وتوضيحات جمركية مسبقة</h2>
+                <p class="section-subtitle">نضع هنا الإجابات الوافية على أهم التساؤلات المتكررة لتيسير العمل وتسهيل المعاملات الجمركية.</p>
+            </div>
+
+            <div class="faq-structured-list">
+                <details class="faq-accordion-item" open>
+                    <summary class="faq-summary-heading">ما هي الخدمات الرئيسية التي يقدمها الممر السريع؟</summary>
+                    <div class="faq-hidden-answer">
+                        <p>نحن نوفر حلولاً لوجستية شاملة تشمل التخليص الجمركي لكافة أنواع البضائع المستوردة والمصدرة، إدارة النقل والشحن البري والجوي والبحري، تخزين الشحنات، بالإضافة إلى الاستشارات والحلول الجمركية المتكاملة.</p>
+                    </div>
+                </details>
+                <details class="faq-accordion-item">
+                    <summary class="faq-summary-heading">ما هي المنافذ الجمركية التي تغطونها داخل المملكة؟</summary>
+                    <div class="faq-hidden-answer">
+                        <p>نغطي كافة المطارات، الموانئ البحرية، والمنافذ البرية الحيوية في المملكة العربية السعودية بما فيها ميناء جدة الإسلامي، ميناء الملك عبدالعزيز بالدمام، ميناء الجبيل التجاري، مطار الملك خالد الدولي بالرياض، ومطار الملك عبدالعزيز الدولي بجدة.</p>
+                    </div>
+                </details>
+                <details class="faq-accordion-item">
+                    <summary class="faq-summary-heading">كيف يتم حساب تكلفة التخليص والرسوم الجمركية؟</summary>
+                    <div class="faq-hidden-answer">
+                        <p>يتم احتساب الرسوم استناداً إلى تصنيف البضائع وطبقاً لترميز النظام المنسق الدولي (HS-Code) ومواصفات السلع المصاحبة للأوراق الأصلية. نوفر مراجعة واستشارات مسبقة لتفادي أي تكاليف غير متوقعة.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form-section">
+        <div class="container contact-layout-split">
+            <div class="contact-details-panel">
+                <span class="section-lead-tag">تواصل مالي وقانوني مباشر</span>
+                <h2 class="intro-main-title">طلب حجز مسبق للاستشارة الجمركية</h2>
+                <p class="intro-body-text">نوفر لكم مجموعة من القنوات الرسمية السريعة لمتابعة كافة الاستفسارات، ومراجعة مستندات الشحنات بمرونة وسرعة تامة.</p>
+                
+                <div class="direct-channels-list">
+                    <div class="channel-info-card">
+                        <div class="channel-icon-container"><i class="fa-solid fa-headset"></i></div>
+                        <div class="channel-meta-texts">
+                            <span class="channel-lbl">الرقم الموحد المباشر</span>
+                            <span class="channel-value-text">92000XXXX</span>
+                        </div>
+                    </div>
+                    <div class="channel-info-card">
+                        <div class="channel-icon-container"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="channel-meta-texts">
+                            <span class="channel-lbl">البريد الإلكتروني المهني</span>
+                            <span class="channel-value-text">info@ccfc.com.sa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-panel-wrapper">
+                <form onsubmit="event.preventDefault(); alert('شكراً لتواصلك مع الممر السريع. سيتم مراجعة طلبك والاتصال بك في أقرب وقت.');">
+                    <div class="form-row-grid-2">
+                        <div class="input-group-element">
+                            <label for="client-name">الاسم بالكامل</label>
+                            <input type="text" id="client-name" class="field-input-control" required placeholder="مثال: خالد الحربي">
+                        </div>
+                        <div class="input-group-element">
+                            <label for="client-email">البريد الإلكتروني للعمل</label>
+                            <input type="email" id="client-email" class="field-input-control" required placeholder="name@company.com">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group-element">
+                        <label for="message-field">تفاصيل الشحنة الجمركية أو نوع السلعة</label>
+                        <textarea id="message-field" class="field-input-control" rows="4" required placeholder="يرجى إرسال مواصفات الشحنة والمنفذ الجمركي المحدد لاستشارتنا..."></textarea>
+                    </div>
+
+                    <div class="form-submit-btn-container">
+                        <button type="submit" class="btn btn-primary">إرسال الطلب الآن وحجز موعد <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner-cta-base">
+        <div class="container">
+            <h2>هل أنت مستعد لتسريع حركة سلاسل إمدادك؟</h2>
+            <p>انضم إلى كبرى الشركات التجارية التي تعتمد على الممر السريع في تخليص شحناتها وإدارة خدماتها اللوجستية بكفاءة وموثوقية تامة.</p>
+            <div class="cta-action-buttons">
+                <a href="#contact" class="btn btn-secondary">تحدث مع خبير جمركي</a>
+                <a href="tel:920000000" class="btn btn-outline" style="color: var(--color-text-white); border-color: rgba(255,255,255,0.4)">اتصل مباشرة</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-primary-grid">
+            <div class="footer-about-pane">
+                <a href="#hero" class="brand-identity" aria-label="العودة للرئيسية">
+                    <span class="brand-logo-main">الممر السريع</span>
+                    <span class="brand-logo-sub">FAST CORRIDOR</span>
+                </a>
+                <p class="footer-about-text">شريكك اللوجستي المعتمد لتبسيط الإجراءات الجمركية وحلول النقل والشحن الدولي المتكاملة في كافة المنافذ بالمملكة العربية السعودية.</p>
+            </div>
+            
+            <div>
+                <h4 class="footer-links-title-header">روابط سريعة ومهمة</h4>
+                <ul class="footer-nav-links-grid">
+                    <li><a href="#hero" class="footer-anchor-link">الرئيسية</a></li>
+                    <li><a href="#about" class="footer-anchor-link">من نحن</a></li>
+                    <li><a href="#services" class="footer-anchor-link">الخدمات والموانئ</a></li>
+                    <li><a href="#cases" class="footer-anchor-link">الحالات المتميزة</a></li>
+                    <li><a href="#faq" class="footer-anchor-link">الأسئلة الشائعة</a></li>
+                    <li><a href="#contact" class="footer-anchor-link">احجز استشارة</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-meta-bottom-bar">
+            <div>جميع الحقوق محفوظة © 2026 شركة الممر السريع للخدمات اللوجستية (CCFC).</div>
+            <div class="footer-social-wrapper">
+                <a href="#" class="social-link-item" aria-label="رابط إكس"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-link-item" aria-label="رابط لينكد إن"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-link-item" aria-label="رابط يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

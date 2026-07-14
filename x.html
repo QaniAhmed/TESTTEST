@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الممر السريع للخدمات اللوجستية والتخليص الجمركي | CCFC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM VARIABLES & CUSTOM PROPERTIES
+           ========================================================================== */
+        :root {
+            /* Brand Color Palette */
+            --color-primary: #5E129A;
+            --color-primary-dark: #3a0a61;
+            --color-primary-light: #8327d4;
+            --color-primary-rgb: 94, 18, 154;
+            --color-secondary: #707070;
+            --color-neutral-dark: #111111;
+            --color-neutral-muted: #555555;
+            --color-neutral-light: #faf9f6; /* Warm Marble / Alabaster tint */
+            --color-border: rgba(94, 18, 154, 0.08);
+            --color-white: #ffffff;
+            --color-error: #d93838;
+
+            /* Typographic Scale */
+            --font-primary: 'Almarai', sans-serif;
+            --font-secondary: 'Montserrat', sans-serif;
+
+            /* 8px Grid Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 64px;
+            --space-xxl: 128px;
+
+            /* Structural Radii */
+            --radius-interactive: 4px; /* Crisp corporate look for buttons/inputs */
+            --radius-container: 8px;   /* Clean definition for cards and sections */
+
+            /* Elevation & Shadows */
+            --shadow-flat: 0 0 0 1px var(--color-border);
+            --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.02);
+            --shadow-hover: 0 20px 40px rgba(94, 18, 154, 0.06);
+            --shadow-focus: 0 0 0 4px rgba(94, 18, 154, 0.15);
+
+            /* Timing & Motion Curves */
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Cinematic deceleration */
+        }
+
+        /* ==========================================================================
+           2. GLOBAL RESET & ACCESSIBILITY BASE
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-white);
+            color: var(--color-neutral-dark);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Keyboard Navigation Focus States */
+        *:focus-visible {
+            outline: none;
+            box-shadow: var(--shadow-focus);
+        }
+
+        /* Container Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: var(--space-md);
+            padding-left: var(--space-md);
+        }
+
+        /* Typography Styles */
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--color-neutral-dark);
+        }
+
+        /* ==========================================================================
+           3. FLOATING NAVIGATION BAR
+           ========================================================================== */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .header-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-family: var(--font-secondary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--color-secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-neutral-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: var(--space-xs) 0;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-action .btn-outline {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu Toggle (CSS Only) */
+        .menu-toggle-input {
+            display: none;
+        }
+
+        .menu-toggle-label {
+            display: none;
+            cursor: pointer;
+            padding: var(--space-xs);
+        }
+
+        .menu-toggle-label i {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           4. BUTTONS & INTERACTIVE ELEMENTS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 1rem 2.2rem;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-interactive);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Primary Action Button */
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            box-shadow: 0 4px 14px rgba(94, 18, 154, 0.2);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-primary-dark);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(94, 18, 154, 0.3);
+        }
+
+        /* Secondary Action Button */
+        .btn-secondary {
+            background-color: var(--color-neutral-light);
+            color: var(--color-neutral-dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Outline Button */
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(94, 18, 154, 0.15);
+        }
+
+        /* Active & Disabled button states */
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background-color: #e0e0e0;
+            color: #a0a0a0;
+            border-color: transparent;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn:disabled::before {
+            display: none;
+        }
+
+        /* ==========================================================================
+           5. IMMERSIVE HERO SECTION
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-color: var(--color-neutral-dark);
+            color: var(--color-white);
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-xl);
+        }
+
+        .hero-bg-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease-out;
+        }
+
+        .hero-section:hover .hero-bg-img {
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 5, 18, 0.95) 0%, rgba(94, 18, 154, 0.7) 60%, rgba(10, 5, 18, 0.4) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            color: var(--color-white);
+        }
+
+        .hero-title span {
+            color: #c48eff; /* Retaining premium light-purple focus */
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--space-lg);
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .hero-buttons .btn-outline {
+            border-color: rgba(255, 255, 255, 0.4);
+            color: var(--color-white);
+        }
+
+        .hero-buttons .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-color: var(--color-white);
+        }
+
+        /* ==========================================================================
+           6. FEATURE / VALUE CARDS SECTION (3 Columns)
+           ========================================================================== */
+        .section-container {
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-xl);
+        }
+
+        .section-heading-wrapper {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .section-tagline {
+            font-family: var(--font-secondary);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            letter-spacing: 2px;
+            margin-bottom: var(--space-xs);
+            text-transform: uppercase;
+        }
+
+        .section-main-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-subtitle {
+            color: var(--color-neutral-muted);
+            font-size: 1.05rem;
+        }
+
+        .grid-three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .feature-card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-container);
+            padding: var(--space-lg);
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Accent-line hover transition instead of ugly glowing cards */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 4px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-container) var(--radius-container) 0 0;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover::before {
+            width: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(94, 18, 154, 0.05);
+            color: var(--color-primary);
+            border-radius: var(--radius-interactive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .card-icon-wrapper {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .card-heading {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card-desc {
+            color: var(--color-neutral-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           7. SPLIT PRE-ANIMATED STATISTICS SECTION
+           ========================================================================== */
+        .stats-section {
+            background-color: var(--color-neutral-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .stats-content-side {
+            padding-right: var(--space-sm);
+        }
+
+        .stats-visual-side {
+            position: relative;
+            height: 500px;
+            border-radius: var(--radius-container);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+
+        .stats-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .stats-visual-side:hover .stats-img {
+            transform: scale(1.05);
+        }
+
+        .stats-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(94, 18, 154, 0.05) 0%, rgba(94, 18, 154, 0.6) 100%);
+            z-index: 2;
+        }
+
+        /* Pure CSS structured statistics blocks */
+        .stats-grid-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .stat-block {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-right: 4px solid var(--color-primary);
+            padding: var(--space-md);
+            border-radius: var(--radius-interactive);
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .stat-block:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-numeric-value {
+            font-family: var(--font-secondary);
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .stat-label-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-neutral-muted);
+            margin-top: var(--space-xs);
+        }
+
+        /* ==========================================================================
+           8. TESTIMONIAL CARS SECTION
+           ========================================================================== */
+        .testimonial-section {
+            background-color: var(--color-white);
+        }
+
+        .testimonial-card {
+            background-color: var(--color-neutral-light);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-container);
+            padding: var(--space-lg);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .quote-icon {
+            font-size: 2.2rem;
+            color: rgba(94, 18, 154, 0.15);
+            align-self: flex-start;
+            margin-bottom: var(--space-sm);
+        }
+
+        .testimonial-text {
+            color: var(--color-neutral-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+            font-style: italic;
+        }
+
+        .client-meta-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            border-top: 1px solid var(--color-border);
+            padding-top: var(--space-sm);
+        }
+
+        .client-avatar-placeholder {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+        }
+
+        .client-identity {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .client-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--color-neutral-dark);
+        }
+
+        .client-role {
+            font-size: 0.8rem;
+            color: var(--color-neutral-muted);
+        }
+
+        /* ==========================================================================
+           9. TWO-COLUMN LAYOUT: FAQ & ACCESSIBLE FORM
+           ========================================================================== */
+        .contact-faq-section {
+            background-color: var(--color-neutral-light);
+        }
+
+        .split-form-faq {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xl);
+        }
+
+        /* FAQ Styling */
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .faq-item-container {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-interactive);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-item-container:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(94, 18, 154, 0.2);
+        }
+
+        /* Pure CSS Accordion using Details/Summary elements */
+        .faq-summary {
+            padding: var(--space-md);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--color-neutral-dark);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: var(--color-primary);
+            transition: var(--transition-smooth);
+        }
+
+        /* Open/Close animations and styles */
+        details[open] .faq-summary::after {
+            transform: rotate(180deg);
+        }
+
+        details[open] .faq-summary {
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-primary);
+        }
+
+        .faq-content {
+            padding: var(--space-md);
+            font-size: 0.95rem;
+            color: var(--color-neutral-muted);
+            line-height: 1.7;
+            background-color: rgba(94, 18, 154, 0.01);
+        }
+
+        /* Accessible Corporate Form Styling */
+        .form-card-container {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-container);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .form-heading {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            border-bottom: 2px solid rgba(94, 18, 154, 0.06);
+            padding-bottom: var(--space-xs);
+        }
+
+        .form-field-wrapper {
+            margin-bottom: var(--space-md);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--color-neutral-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 0.9rem var(--space-sm);
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            background-color: var(--color-neutral-light);
+            border: 1px solid rgba(112, 112, 112, 0.15);
+            border-radius: var(--radius-interactive);
+            transition: var(--transition-smooth);
+            color: var(--color-neutral-dark);
+        }
+
+        .input-control::placeholder {
+            color: #999999;
+        }
+
+        .input-control:focus {
+            outline: none;
+            background-color: var(--color-white);
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-focus);
+        }
+
+        /* State representation helper classes */
+        .input-control.control-error {
+            border-color: var(--color-error);
+            background-color: rgba(217, 56, 56, 0.02);
+        }
+
+        .input-control.control-error:focus {
+            box-shadow: 0 0 0 4px rgba(217, 56, 56, 0.15);
+        }
+
+        .error-message {
+            font-size: 0.8rem;
+            color: var(--color-error);
+            font-weight: 700;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .btn-form-submit {
+            width: 100%;
+            margin-top: var(--space-sm);
+        }
+
+        /* ==========================================================================
+           10. CALL TO ACTION BLOCK
+           ========================================================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+            color: var(--color-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            color: var(--color-white);
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .cta-buttons .btn-secondary:hover {
+            background-color: var(--color-white);
+            border-color: var(--color-white);
+        }
+
+        /* ==========================================================================
+           11. CORPORATE FOOTER
+           ========================================================================== */
+        .main-footer {
+            background-color: #0b0514;
+            color: #9a98a0;
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            border-top: 1px solid rgba(94, 18, 154, 0.15);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-xl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-logo-area .brand-logo {
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-logo-area .logo-main {
+            color: var(--color-white);
+        }
+
+        .footer-tagline-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        .footer-links-title {
+            color: var(--color-white);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+        }
+
+        .footer-nav-link {
+            text-decoration: none;
+            color: #9a98a0;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-nav-link:hover {
+            color: var(--color-primary-light);
+            transform: translateX(-6px);
+        }
+
+        .footer-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: var(--space-lg);
+            font-size: 0.85rem;
+        }
+
+        .social-icons-wrapper {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--color-white);
+            border-radius: var(--radius-interactive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVE DESIGN MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 992px) {
+            :root {
+                --space-xl: 48px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .grid-three-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .split-layout, .split-form-faq, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+            }
+
+            .stats-visual-side {
+                height: 350px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Responsive Navigation Code Trigger */
+            .menu-toggle-label {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-white);
+                border-bottom: 1px solid var(--color-border);
+                flex-direction: column;
+                gap: 0;
+                padding: var(--space-sm) 0;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: var(--transition-smooth);
+            }
+
+            .nav-link {
+                display: block;
+                padding: var(--space-sm) var(--space-md);
+            }
+
+            .nav-link::after {
+                display: none;
+            }
+
+            .menu-toggle-input:checked ~ .nav-menu {
+                max-height: 400px;
+                opacity: 1;
+            }
+
+            .nav-action {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-description {
+                font-size: 1.05rem;
+            }
+
+            .grid-three-col {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom-bar {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-wrapper">
+            <a href="#hero" class="brand-logo" aria-label="الرئيسية">
+                <span class="logo-main">الممر السريع</span>
+                <span class="logo-sub">FAST CORRIDOR</span>
+            </a>
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+            <label for="menu-toggle" class="menu-toggle-label" aria-label="افتح القائمة">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">الرئيسية</a>
+                <a href="#features" class="nav-link">ميزاتنا</a>
+                <a href="#stats" class="nav-link">الإحصائيات</a>
+                <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+            </nav>
+
+            <div class="nav-action">
+                <a href="#contact" class="btn btn-outline">طلب استشارة</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-wrapper">
+            <div class="hero-overlay"></div>
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1600" alt="سفينة شحن دولية في الميناء" class="hero-bg-img">
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">تسهيل وتأمين المعاملات الجمركية</div>
+            <h1 class="hero-title">تسهيل حركة التجارة العالمية عبر <span>الممر السريع</span></h1>
+            <p class="hero-description">نقدم خدمات تخليص جمركي وحلولاً لوجستية متكاملة تتسم بالسرعة والكفاءة العالية، لنصنع تحولاً جذرياً في سلاسل الإمداد الخاصة بأعمالكم.</p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary">اكتشف حلولنا <i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section-container">
+        <div class="container">
+            <div class="section-heading-wrapper">
+                <div class="section-tagline">لماذا نحن؟</div>
+                <h2 class="section-main-title">حلول مبتكرة لتسريع نمو أعمالكم</h2>
+                <p class="section-subtitle">نضع خبرتنا التي تمتد لسنوات طويلة لتقديم أفضل تجربة تخليص جمركي وحلول لوجستية شاملة.</p>
+            </div>
+
+            <div class="grid-three-col">
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="card-heading">سرعة مطلقة</h3>
+                    <p class="card-desc">نعمل وفق استراتيجيات ذكية لضمان إنهاء كافة الإجراءات والطلبات الجمركية بأقل وقت ممكن لتفادي أي غرامات تأخير.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="card-heading">أمان وموثوقية</h3>
+                    <p class="card-desc">نلتزم بأعلى معايير الأمان لحماية شحناتكم وبياناتكم الخاصة مع الالتزام التام بالأنظمة والتشريعات الوطنية والدولية.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="card-heading">تغطية واسعة</h3>
+                    <p class="card-desc">نوفر تغطية جمركية ولوجستية متكاملة عبر جميع الموانئ والمطارات والمنافذ البرية الرئيسية في المملكة العربية السعودية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="section-container stats-section">
+        <div class="container split-layout">
+            <div class="stats-content-side">
+                <div class="section-tagline">أرقام وحقائق</div>
+                <h2 class="section-main-title">الريادة المبنية على كفاءة الأداء والموثوقية</h2>
+                <p class="section-desc">تم بناء نظامنا الإحصائي على دقة التتبع لتسهيل عملية إدارة ومتابعة كافة الشحنات والبيانات الجمركية على مدار الساعة.</p>
+                
+                <div class="stats-grid-wrapper">
+                    <div class="stat-block">
+                        <span class="stat-numeric-value" aria-label="مائتين وخمسين مشروع">250+</span>
+                        <div class="stat-label-text">مشروع لوجستي مُنجز</div>
+                    </div>
+                    <div class="stat-block">
+                        <span class="stat-numeric-value" aria-label="ثمانية وتسعين بالمئة نسبة الرضا">98%</span>
+                        <div class="stat-label-text">نسبة رضا العملاء</div>
+                    </div>
+                    <div class="stat-block">
+                        <span class="stat-numeric-value" aria-label="خمسة عشر عاما خبرة">15+</span>
+                        <div class="stat-label-text">عاماً من الخبرة الجمركية</div>
+                    </div>
+                    <div class="stat-block">
+                        <span class="stat-numeric-value" aria-label="أربعة وعشرين ساعة دعم">24/7</span>
+                        <div class="stat-label-text">دعم ومتابعة مستمرة</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-visual-side">
+                <div class="stats-img-overlay"></div>
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200" alt="مستودع حديث لإدارة الشحنات" class="stats-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-container testimonial-section">
+        <div class="container">
+            <div class="section-heading-wrapper">
+                <div class="section-tagline">قالوا عنا</div>
+                <h2 class="section-main-title">شركاء النجاح يعبرون عن تجربتهم</h2>
+                <p class="section-subtitle">شهادات نعتز بها من كبرى الشركات المحلية والدولية التي تشرفنا بخدمتها.</p>
+            </div>
+
+            <div class="grid-three-col">
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"سرعة الاستجابة والدقة العالية في إنهاء المعاملات الجمركية جعلت من الممر السريع شريكاً حقيقياً في نمو وتسهيل أعمالنا التجارية."</p>
+                    <div class="client-meta-wrapper">
+                        <div class="client-avatar-placeholder">م</div>
+                        <div class="client-identity">
+                            <span class="client-name">المهندس محمد الحربي</span>
+                            <span class="client-role">مدير سلاسل الإمداد - الشركة الأساسية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"خدمة تتبع الشحنات والدعم الفني المتواصل على مدار الساعة يمنحنا راحة البال التامة فيما يخص جودة وتأمين كافة وارداتنا وصادراتنا."</p>
+                    <div class="client-meta-wrapper">
+                        <div class="client-avatar-placeholder">أ</div>
+                        <div class="client-identity">
+                            <span class="client-name">أحمد الرويلي</span>
+                            <span class="client-role">رئيس العمليات اللوجستية - الفهد للمقاولات</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"تجاوزوا توقعاتنا بالكامل في إنهاء بعض البيانات الجمركية المعقدة، والالتزام بالقوانين ومراجعة الرسوم بكل دقة وشفافية."</p>
+                    <div class="client-meta-wrapper">
+                        <div class="client-avatar-placeholder">س</div>
+                        <div class="client-identity">
+                            <span class="client-name">سارة القحطاني</span>
+                            <span class="client-role">المديرة التنفيذية للاستيراد - المتحدة للأغذية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-container contact-faq-section">
+        <div class="container split-form-faq">
+            <div>
+                <div class="section-tagline">الأسئلة الأكثر شيوعاً</div>
+                <h2 class="section-main-title" style="margin-bottom: var(--space-md);">استفسارات وحلول جمركية</h2>
+                
+                <div class="faq-accordion">
+                    <details class="faq-item-container" open>
+                        <summary class="faq-summary">ما هي الخدمات الرئيسية التي يقدمها الممر السريع؟</summary>
+                        <div class="faq-content">
+                            <p>نحن نوفر حلولاً لوجستية شاملة تشمل التخليص الجمركي لكافة أنواع البضائع المستوردة والمصدرة، إدارة النقل والشحن البري والجوي والبحري، تخزين الشحنات، بالإضافة إلى الاستشارات والحلول الجمركية المتكاملة.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item-container">
+                        <summary class="faq-summary">ما هي المنافذ الجمركية التي تغطونها داخل المملكة؟</summary>
+                        <div class="faq-content">
+                            <p>نغطي كافة المطارات، الموانئ البحرية، والمنافذ البرية الحيوية في المملكة العربية السعودية بما فيها ميناء جدة الإسلامي، ميناء الملك عبدالعزيز بالدمام، ميناء الجبيل التجاري، مطار الملك خالد الدولي بالرياض، ومطار الملك عبدالعزيز الدولي بجدة.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item-container">
+                        <summary class="faq-summary">كيف يتم حساب تكلفة التخليص والرسوم الجمركية؟</summary>
+                        <div class="faq-content">
+                            <p>يتم احتساب الرسوم استناداً إلى تصنيف البضائع وطبقاً لترميز النظام المنسق الدولي (HS-Code) ومواصفات السلع المصاحبة للأوراق الأصلية. نوفر مراجعة واستشارات مسبقة لتفادي أي تكاليف غير متوقعة.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div id="contact" class="form-card-container">
+                <h3 class="form-heading">اطلب استشارة مجانية الآن</h3>
+                <form onsubmit="event.preventDefault(); alert('شكراً لتواصلك معنا. سنقوم بمراجعة طلبك والاتصال بك في أقرب وقت.');">
+                    <div class="form-field-wrapper">
+                        <label for="full-name" class="field-label">الاسم بالكامل</label>
+                        <input type="text" id="full-name" name="full-name" class="input-control" required placeholder="مثال: خالد بن وليد">
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label for="email-addr" class="field-label">البريد الإلكتروني للعمل</label>
+                        <input type="email" id="email-addr" name="email-addr" class="input-control" required placeholder="name@company.com">
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label for="user-message" class="field-label">تفاصيل الطلب أو نوع الشحنة</label>
+                        <textarea id="user-message" name="user-message" rows="4" class="input-control" required placeholder="يرجى وصف تفاصيل الشحنة الجمركية أو الاستفسار بدقة..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-form-submit">إرسال الطلب وحجز استشارة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container cta-section">
+        <div class="container">
+            <h2>هل أنت مستعد لتسريع حركة سلاسل إمدادك؟</h2>
+            <p>انضم إلى كبرى الشركات التجارية التي تعتمد على الممر السريع في تخليص شحناتها وإدارة خدماتها اللوجستية بكفاءة وموثوقية تامة.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-secondary">تحدث مع خبير جمركي</a>
+                <a href="tel:920000000" class="btn btn-outline" style="color: var(--color-white); border-color: rgba(255,255,255,0.4)">اتصل مباشرة</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-logo-area">
+                <a href="#hero" class="brand-logo" aria-label="العودة للرئيسية">
+                    <span class="logo-main">الممر السريع</span>
+                    <span class="logo-sub">FAST CORRIDOR</span>
+                </a>
+                <p class="footer-tagline-text">شريكك اللوجستي المعتمد لتبسيط الإجراءات الجمركية وحلول النقل والشحن الدولي المتكاملة في المملكة العربية السعودية.</p>
+            </div>
+            <div>
+                <h4 class="footer-links-title">روابط سريعة</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#hero" class="footer-nav-link">الرئيسية</a></li>
+                    <li><a href="#features" class="footer-nav-link">ميزاتنا</a></li>
+                    <li><a href="#stats" class="footer-nav-link">الإحصائيات</a></li>
+                    <li><a href="#testimonials" class="footer-nav-link">آراء العملاء</a></li>
+                    <li><a href="#faq" class="footer-nav-link">الأسئلة الشائعة</a></li>
+                    <li><a href="#contact" class="footer-nav-link">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom-bar">
+            <div>جميع الحقوق محفوظة © 2026 شركة الممر السريع للخدمات اللوجستية (CCFC).</div>
+            <div class="social-icons-wrapper">
+                <a href="#" class="social-link" aria-label="رابط إكس"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-link" aria-label="رابط لينكد إن"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" aria-label="رابط يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض النماذج البرمجية | البوابة الرئيسية</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* نظام الألوان البنفسجي العصري والتنسيقات الأساسية */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #1a103c 50%, #0a0518 100%);
+            --color-purple-primary: #8a2be2;      /* بنفسجي فاقع جذاب */
+            --color-purple-light: #b388ff;        /* بنفسجي فاتح للتأثيرات */
+            --color-purple-dark: #4b0082;         /* بنفسجي داكن */
+            --color-card-bg: rgba(255, 255, 255, 0.03); /* شفافية زجاجية عصرية */
+            --color-card-border: rgba(138, 43, 226, 0.15);
+            --color-card-border-hover: rgba(179, 136, 255, 0.6);
+            --color-text-main: #ffffff;
+            --color-text-muted: #a5a1b8;
+            --font-family: 'Tajawal', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--color-text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* حاوية الصفحة الرئيسية */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* الهيدر والعنوان */
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(to left, var(--color-purple-light), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* قائمة النماذج */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* تصميم الرابط الفردي كبطاقة زجاجية تفاعلية */
+        .model-link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-card-border);
+            padding: 24px 30px;
+            border-radius: 16px;
+            color: var(--color-text-main);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير الخلفية والوهج عند التحويم */
+        .model-link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--color-purple-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .model-link-card:hover {
+            transform: translateX(-8px) scale(1.02); /* حركة ناعمة ومميزة لليمين */
+            background-color: rgba(138, 43, 226, 0.08);
+            border-color: var(--color-card-border-hover);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
+        }
+
+        .model-link-card:hover::before {
+            width: 8px;
+            background-color: var(--color-purple-light);
+        }
+
+        /* المحتوى الداخلي للرابط */
+        .model-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: right;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(138, 43, 226, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-purple-light);
+            font-size: 1.3rem;
+            transition: var(--transition-smooth);
+        }
+
+        .model-link-card:hover .icon-box {
+            background-color: var(--color-purple-primary);
+            color: var(--color-text-main);
+            transform: rotate(-8deg);
+        }
+
+        .model-meta h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        .model-link-card:hover .model-meta h3 {
+            color: var(--color-purple-light);
+        }
+
+        .model-meta p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* السهم الجانبي */
+        .arrow-indicator {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .model-link-card:hover .arrow-indicator {
+            color: var(--color-purple-light);
+            transform: translateX(-5px); /* اندفاع السهم باتجاه الحركة */
+        }
+
+        /* حقوق الملكية في الأسفل */
+        .footer {
+            margin-top: 60px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="header">
+            <h1>معرض النماذج البرمجية</h1>
+        </header>
+
+        <main class="links-grid">
+
+            <a href="x.html" class="model-link-card">
+                <div class="model-info">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="model-meta">
+                        <h3>النموذج الأول</h3>
+                    </div>
+                </div>
+                <div class="arrow-indicator">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </a>
+
+            <a href="x3.html" class="model-link-card">
+                <div class="model-info">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="model-meta">
+                        <h3>النموذج الثاني</h3>
+                    </div>
+                </div>
+                <div class="arrow-indicator">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1bSIHW2XO7wDzH74-etimbzja_AT6ybwS/view?usp=drive_link" class="model-link-card">
+                <div class="model-info">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <div class="model-meta">
+                        <h3>النموذج الثالث</h3>
+                    </div>
+                </div>
+                <div class="arrow-indicator">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1SQOb7hcZ2NTYszTQxdHjXCYPPTNWhm78/view?usp=drive_link" class="model-link-card">
+                <div class="model-info">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <div class="model-meta">
+                        <h3>النموذج الرابع</h3>
+                    </div>
+                </div>
+                <div class="arrow-indicator">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            <a href="https://drive.google.com/file/d/1-VPhClzuEliwn4sRpjUogd_4oLxkd9eF/view?usp=drive_link" class="model-link-card">
+                <div class="model-info">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <div class="model-meta">
+                        <h3>النموذج الخامس</h3>
+                    </div>
+                </div>
+                <div class="arrow-indicator">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </a>
+
+        </main>
+
+
+    </div>
+
+</body>
+</html>
